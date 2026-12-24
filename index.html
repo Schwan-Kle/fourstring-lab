@@ -20,19 +20,22 @@ addEventListener("error", function (e) {
     var k = document.createElement("button");
     k.id = "ladeFehler";
     k.textContent = "Die App wurde nicht vollständig geladen. Mit Internet verbinden und hier tippen: Bitte neu laden";
-    k.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:9999;padding:16px;font:700 16px system-ui,sans-serif;background:#00513F;color:#fff;border:0;border-radius:12px";
+    k.style.cssText = "position:fixed;left:12px;right:12px;top:12px;z-index:9999;padding:16px;font:700 16px system-ui,sans-serif;background:#111A2C;color:#fff;border:0;border-radius:12px";
     k.onclick = function () { location.reload(); };
     document.body.appendChild(k);
   };
   if (document.body) zeigen(); else addEventListener("DOMContentLoaded", zeigen);
 }, true);
 </script>
-  <script type="module" crossorigin src="./assets/app.js?v=149"></script>
-  <link rel="stylesheet" crossorigin href="./assets/app.css?v=149">
+  <script type="module" crossorigin src="./assets/app.js?v=154"></script>
+  <link rel="stylesheet" crossorigin href="./assets/app.css?v=154">
 </head>
 <body>
+<!-- Startbild: blendet sich per CSS von selbst aus -->
+<div id="splash" aria-hidden="true"><img class="splashLogo" src="icons/logo.svg" alt=""><b>FourString Lab</b></div>
 <header>
   <div class="hbar">
+    <img class="headerLogo" src="icons/logo.svg" alt="">
     <button id="menuBtn" aria-label="Stücke suchen und öffnen">☰</button>
     <button id="edDone" title="Bearbeiten beenden – Änderungen sind gespeichert">Fertig</button>
     <button id="songTitle" class="stitle" title="Stück wechseln, umbenennen, sichern"></button>
@@ -41,8 +44,8 @@ addEventListener("error", function (e) {
       <button id="bpmOut" class="bpmv" title="Tempo und Einstellungen"></button>
       <button id="bpmUp" aria-label="Tempo plus 5">+</button>
     </div>
-    <button id="loopQ" aria-label="Schleife an/aus" title="Schleife: Klammern an den Takten ziehen">🔁</button>
-    <button id="homeBtn" aria-label="Zurück an den Anfang" title="Zurück an den Anfang">⏮</button>
+    <button id="loopQ" aria-label="Schleife an/aus" title="Schleife: Klammern an den Takten ziehen"><span data-icon="repeat"></span></button>
+    <button id="homeBtn" aria-label="Zurück an den Anfang" title="Zurück an den Anfang"></button>
     <button id="play" class="primary" aria-label="Start oder Stopp">▶</button>
     <button id="lnBtn"></button>
     <button id="pbEdit" title="Noten ändern"></button>
@@ -51,22 +54,28 @@ addEventListener("error", function (e) {
 </header>
 <div id="moreMenu" class="menuov" aria-hidden="true">
   <div class="mpanel" role="menu" aria-label="Werkzeuge">
-    <div class="viewrow"><span>Ansicht</span><button data-view="both">Noten + Tab</button><button data-view="notes">Noten</button><button data-view="tab">Tab</button></div>
-    <div class="viewrow"><span>Zusatz</span><button id="cntBtn" title="Zählzeiten 1 e + e unter den Noten anzeigen">🔢 Zählzeiten</button><button id="lshBtn" title="Lesehilfe: Noten auf der Linie blau, im Zwischenraum orange; Zwischenräume leicht orange hinterlegt"><span style="display:inline;white-space:nowrap"><b class="lshL">Linie</b>/<b class="lshR">Raum</b></span></button></div>
-    <button id="recBtn" class="a-play" role="menuitem">🎙 Einspielen <small>mit dem Bass, App notiert mit</small></button>
-    <button id="tunerBtn" class="a-play" role="menuitem">🎯 Stimmgerät</button>
-    <button id="fbBtn" class="a-play" role="menuitem">🎸 Griffbrett anzeigen <small>beim Abspielen mitlesen</small></button>
-    <button id="photoBtn" class="a-in" role="menuitem">📷 Noten von Papier <small>Vorlage einblenden, abzeichnen, scannen</small></button>
-    <button id="trainBtn" class="a-train" role="menuitem">🎓 Notenlese-Training <small>Noten lesen, spielen, Rhythmus</small></button>
-    <button id="setBtn" class="a-play" role="menuitem">⚙ Metronom, Schleife, Tempo-Trainer, Einstellungen</button>
-    <button id="pdfBtn" class="a-in" role="menuitem">📄 Als PDF speichern / drucken <small>mit Titel, Tonart, Tempo</small></button>
-    <button id="helpBtn" class="a-help" role="menuitem">❓ Hilfe &amp; Wissen</button>
-    <button id="updBtn" class="a-help" role="menuitem">🔄 App aktualisieren <small id="updInfo">neueste Version laden · deine Stücke bleiben</small></button>
+    <div class="mgroup">Ansicht</div>
+    <div class="viewrow"><button data-view="both">Noten + Tab</button><button data-view="notes">Noten</button><button data-view="tab">Tab</button></div>
+    <div class="viewrow"><button id="cntBtn" title="Zählzeiten 1 e + e unter den Noten anzeigen">Zählzeiten</button><button id="strColBtn" aria-pressed="true" title="Notenköpfe in den Farben der Saiten – aus = einfarbig">Saitenfarben</button><button id="lshBtn" title="Lesehilfe: Noten auf der Linie blau, im Zwischenraum orange; Zwischenräume leicht orange hinterlegt"><span style="display:inline;white-space:nowrap"><b class="lshL">Linie</b>/<b class="lshR">Raum</b></span></button></div>
+    <button id="fbBtn" class="a-play" role="menuitem">Griffbrett anzeigen <small>beim Abspielen mitlesen</small></button>
+    <div class="mgroup">Dieses Stück</div>
+    <button id="saveAsBtn" class="a-in" role="menuitem">Speichern als … <small>PDF, MusicXML, MIDI, Datei, Text</small></button>
+    <div class="mgroup">Werkzeuge</div>
+    <button id="recBtn" class="a-play" role="menuitem">Einspielen <small>mit dem Bass, App notiert mit</small></button>
+    <button id="tunerBtn" class="a-play" role="menuitem">Stimmgerät</button>
+    <button id="trainBtn" class="a-train" role="menuitem">Notenlese-Training <small>Noten lesen, spielen, Rhythmus</small></button>
+    <button id="fxBtn" class="a-play" role="menuitem">Klang <small>Basseffekte ausprobieren und übertragen</small></button>
+    <button id="photoBtn" class="a-in" role="menuitem">Noten von Papier <small>Vorlage einblenden, abzeichnen, scannen</small></button>
+    <div class="mgroup">App</div>
+    <button id="setBtn" class="a-play" role="menuitem">Einstellungen <small>Metronom, Schleife, Tempo-Trainer</small></button>
+    <button id="helpBtn" class="a-help" role="menuitem">Hilfe &amp; Wissen</button>
+    <button id="updBtn" class="a-help" role="menuitem"><span data-icon="refresh"></span> App aktualisieren <small id="updInfo">neueste Version laden · deine Stücke bleiben</small></button>
   </div>
 </div>
 <div id="setDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="setT">
   <div class="box setbox">
     <div class="dhead"><h2 id="setT">Einstellungen</h2><button id="setClose" aria-label="Einstellungen schließen">✕</button></div>
+    <div class="brand"><img class="brandLogo" src="icons/logo.svg" alt=""><b>FourString Lab</b><small id="aboutVersion"></small></div>
     <div class="opts">
       <div class="row"><h2>Tempo</h2><input type="range" id="bpm" min="30" max="220" step="1" aria-label="Tempo"><label>Übe-Tempo <select id="spdSel"><option value="50">50 %</option><option value="60">60 %</option><option value="70">70 %</option><option value="80">80 %</option><option value="90">90 %</option><option value="100">100 %</option></select></label><label>Swing <select id="swSel"><option value="0">gerade</option><option value="1">Achtel geswingt (lang-kurz)</option></select></label></div>
 
@@ -105,12 +114,12 @@ addEventListener("error", function (e) {
       <div class="row" id="partRow">
         <h2>Spuren</h2>
         <div id="partSet" class="partset"></div>
-        <div class="padds"><span>＋ Spur:</span><button data-addp="bass"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.6" cy="7.4" r="2.3" fill="currentColor"/><path d="M3.2 6.6C3.4 3.4 7 2.4 9.6 3.2c3 .9 3.7 4.4 2.6 7.6-1.3 3.9-5 6.3-9 7.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="15.6" cy="5.4" r="1.45" fill="currentColor"/><circle cx="15.6" cy="10.2" r="1.45" fill="currentColor"/></svg> Bass</button><button data-addp="guitar">🎸 Gitarre</button><button data-addp="piano">🎹 Klavier</button><button data-addp="voice">🎤 Gesang</button><button data-addp="drums">🥁 Schlagzeug</button></div>
+        <div class="padds"><span>＋ Spur:</span><button data-addp="bass"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.6" cy="7.4" r="2.3" fill="currentColor"/><path d="M3.2 6.6C3.4 3.4 7 2.4 9.6 3.2c3 .9 3.7 4.4 2.6 7.6-1.3 3.9-5 6.3-9 7.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="15.6" cy="5.4" r="1.45" fill="currentColor"/><circle cx="15.6" cy="10.2" r="1.45" fill="currentColor"/></svg> Bass</button><button data-addp="guitar">Gitarre</button><button data-addp="piano">Klavier</button><button data-addp="voice">Gesang</button><button data-addp="drums">Schlagzeug</button></div>
       </div>
       <div class="row">
         <h2>Dieses Stück</h2>
         <label>Instrument <select id="instSel"><option value="bass">Bass</option><option value="guitar">Gitarre</option><option value="piano">Klavier</option><option value="voice">Gesang</option></select></label>
-        <button id="setKeyBtn" class="setkey" type="button">🎼 Tonart · Taktart · Saiten …</button>
+        <button id="setKeyBtn" class="setkey" type="button"><span data-icon="notes"></span> Tonart · Taktart · Saiten …</button>
         <div hidden><label>Taktart <select id="sig"><option>4/4</option><option>3/4</option><option>2/4</option><option>6/8</option></select></label>
         <label class="bassonly">Saiten <select id="strings"><option value="4">4 (E A D G)</option><option value="5">5 (H E A D G)</option></select></label>
         <label class="bassonly">Stimmung <select id="tuneSel"></select></label>
@@ -127,6 +136,7 @@ addEventListener("error", function (e) {
         <label>Ansicht <select id="viewSel"><option value="both">Noten + Tab</option><option value="notes">nur Noten</option><option value="tab">nur Tab</option></select></label></div>
         <label>Ohne Tonart schreiben als <select id="accMode"><option value="b">♭</option><option value="#">♯</option></select></label>
       </div>
+      <button id="allFeaturesBtn" type="button" aria-pressed="false">Alle Funktionen zeigen <small>auch die selten gebrauchten Werkzeuge beim Bearbeiten</small></button>
     
   </div>
 </div>
@@ -154,16 +164,17 @@ addEventListener("error", function (e) {
   <div id="chkBar" hidden role="toolbar" aria-label="Erkannte Noten prüfen"><b id="chkTxt"></b><button id="chkPrev" aria-label="vorige Stelle zum Prüfen">◀</button><button id="chkNext" aria-label="nächste Stelle zum Prüfen">▶</button><button id="chkOk" title="Stelle passt – Markierung weg">✓ passt</button><button id="chkAll" title="Alle Markierungen entfernen">alle ✓</button></div>
   <div id="padGrip" title="Ziehen: Eingabe kleiner/größer · Doppeltippen: Standard" aria-hidden="true"><span></span></div>
   <div class="modes">
-    <button id="modeTab">🔢 Tab</button>
+    <button id="modeTab">Tab</button>
     <button id="modeNote">♪ Namen</button>
-    <button id="modeLine" title="Note direkt auf der Notenzeile antippen">🎼 Zeile</button>
-    <button id="modeFb">🎸 Griffbr.</button>
+    <button id="modeLine" title="Note direkt auf der Notenzeile antippen">Zeile</button>
+    <button id="modeFb">Griffbr.</button>
   </div>
   <div class="alts" id="altNote"></div>
   <div class="keys k7 small" id="lenKeys"></div>
   <div class="keys k7 small" id="restKeys" aria-label="Pausen"></div>
   <div class="keys k9" id="fretKeys"></div>
   <div id="pianoKeys" hidden><div class="pkbar"><button id="pkDn" aria-label="Tastatur tiefer">◀ tiefer</button><span id="pkLbl"></span><button id="pkUp" aria-label="Tastatur höher">höher ▶</button></div><div class="pk" id="pk"></div></div>
+  <div id="touchKeys" hidden><div class="pkbar"><button id="tkDown">◀ tiefer</button><span id="tkOctave" aria-live="polite"></span><button id="tkUp">höher ▶</button></div><div class="pk" id="tkKeys"></div></div>
   <div id="padFb"><div id="padFbView"></div><div class="hint">Wischen = weitere Bünde · Antippen = Note setzen</div></div>
   <div id="padLine"><div id="lineInfo" aria-live="polite">Rechts auf die Zeile tippen und schieben – oder einen Notenwert/eine Pause hierher ziehen</div><div id="lineView"></div></div>
   <div class="keys k7 nk" id="letterKeys"></div>
@@ -181,32 +192,34 @@ addEventListener("error", function (e) {
     <button id="restBtn" class="ic" title="Um die gewählte Notenlänge weiterspringen, ohne etwas zu ändern"><i>⇥</i><small>Sprung</small></button>
     <button id="legBtn" class="ic" title="Gebunden: Hammer-on, Pull-off, Slide, Haltebogen"><i>⌒</i><small>Bogen</small></button>
     <button id="accBtn" class="ic" title="Akzent"><i>&gt;</i><small>Akzent</small></button>
-    <button id="autoBtn" class="ic" title="Nach jeder Note automatisch weiterspringen"><i>⏩</i><small>Auto</small></button>
+    <button id="autoBtn" class="ic" title="Nach jeder Note automatisch weiterspringen"><i></i><small>Auto</small></button>
     <button id="chordBtn" class="ic" title="Akkord: mehrere Töne gleichzeitig – Cursor bleibt stehen, vorhandenen Ton antippen = weg"><i>♫</i><small>Akkord</small></button>
-    <button id="handBtn" class="ic" title="Note am Cursor (mit allen gleichzeitigen Tönen dieser Hand) in die andere Hand legen – rechts ⇄ links"><i>✋</i><small>Hand</small></button>
+    <button id="kbdBtn" class="ic" aria-pressed="false" title="Klaviatur: am PC über die Tastatur (A S D F G H J = C bis H) oder ein MIDI-Keyboard, am Handy zum Antippen"><i></i><small>Tasten</small></button>
+    <button id="handBtn" class="ic" title="Note am Cursor (mit allen gleichzeitigen Tönen dieser Hand) in die andere Hand legen – rechts ⇄ links"><i></i><small>Hand</small></button>
   </div>
+  <button id="moreToolsBtn" aria-expanded="false">Weitere Werkzeuge</button>
   <div id="toolRow"><div class="keys k8 small" id="toolKeys">
     <button id="semDn" class="ic" title="Note am Cursor einen Halbton tiefer"><i>−½</i><small>Halbton</small></button>
     <button id="semUp" class="ic" title="Note am Cursor einen Halbton höher"><i>+½</i><small>Halbton</small></button>
-    <button id="hearBtn" class="ic" title="Noten beim Eingeben und Antippen hören"><i>🔊</i><small>Hören</small></button>
-    <button id="rhyBtn" class="ic" title="Erst nur den Rhythmus tippen"><i>🥁</i><small>Rhythmus</small></button>
+    <button id="hearBtn" class="ic" title="Noten beim Eingeben und Antippen hören"><i></i><small>Hören</small></button>
+    <button id="rhyBtn" class="ic" title="Erst nur den Rhythmus tippen"><i></i><small>Rhythmus</small></button>
     <button id="repBtn" class="ic" title="Tonhöhen der vorhandenen Noten neu vergeben"><i>♪</i><small>Töne</small></button>
     <button id="trpBtn" class="ic" title="Schlag am Cursor als Triole, Quintole oder Sextole"><i>⌜3⌝</i><small>Tuole</small></button>
-    <button id="techBtn" class="sub ic" title="Spieltechnik für die Note am Cursor"><i>✋</i><small>Technik</small></button>
+    <button id="techBtn" class="sub ic" title="Spieltechnik für die Note am Cursor"><i></i><small>Technik</small></button>
     <button id="chBtn" class="sub ic" title="Akkordsymbol an dieser Stelle"><i>C7</i><small>Akkord</small></button>
-    <button id="lyBtn" class="sub ic voiceonly" title="Liedtext-Silben unter die Noten"><i>🎤</i><small>Text</small></button>
+    <button id="lyBtn" class="sub ic voiceonly" title="Liedtext-Silben unter die Noten"><i></i><small>Text</small></button>
   </div>
   <div class="keys k6 small" id="barKeys">
-    <button id="barAdd" class="ic" title="Takt anhängen"><i>➕</i><small>Takt</small></button>
+    <button id="barAdd" class="ic" title="Takt anhängen"><i></i><small>Takt</small></button>
     <button id="barDup" class="ic" title="Takt dahinter kopieren"><i>⧉</i><small>Kopie</small></button>
-    <button id="barClr" class="ic" title="Noten im Takt löschen"><i>🧹</i><small>Leeren</small></button>
-    <button id="barDel" title="Takt am Cursor entfernen" class="danger ic"><i>🗑</i><small>Takt weg</small></button>
-    <button id="barRep" class="sub ic" title="Wiederholungszeichen und Klammern für diesen Takt"><i>📍</i><small>Abschn.</small></button>
+    <button id="barClr" class="ic" title="Noten im Takt löschen"><i></i><small>Leeren</small></button>
+    <button id="barDel" title="Takt am Cursor entfernen" class="danger ic"><i></i><small>Takt weg</small></button>
+    <button id="barRep" class="sub ic" title="Wiederholungszeichen und Klammern für diesen Takt"><i></i><small>Abschn.</small></button>
     <button id="barSel" class="sub ic" title="Mehrere Takte kopieren, einfügen, löschen, transponieren, umgreifen"><i>▦</i><small>Takte</small></button>
   </div></div>
   <div id="baseBar" class="keys small" role="toolbar" aria-label="Grundleiste">
-    <button data-nav="l" class="ic" aria-label="Schritt zurück"><i>←</i><small>zurück</small></button>
-    <button data-nav="r" class="ic" aria-label="Schritt vor"><i>→</i><small>vor</small></button>
+    <button data-nav="l" class="ic" aria-label="Cursor nach links"><i>←</i><small>links</small></button>
+    <button data-nav="r" class="ic" aria-label="Cursor nach rechts"><i>→</i><small>rechts</small></button>
     <button id="octDn" class="ic" title="Note am Cursor eine Oktave tiefer"><i>⇩</i><small>Oktave</small></button>
     <button id="octUp2" class="ic" title="Note am Cursor eine Oktave höher"><i>⇧</i><small>Oktave</small></button>
     <button id="delBtn2" class="ic bdel" aria-label="Note löschen"><i>⌫</i><small>Löschen</small></button>
@@ -219,7 +232,7 @@ addEventListener("error", function (e) {
   <div class="pbrow">
     <button id="pbLoop" aria-label="Schleife an/aus" title="Schleife: Klammern an den Takten ziehen"></button>
     <div class="pbspd"><button id="pbSlow" aria-label="langsamer">−</button><button id="pbSpd" title="Übe-Tempo zurück auf 100 %"></button><button id="pbFast" aria-label="schneller">+</button></div>
-    <button id="pbHome" aria-label="Zurück an den Anfang" title="Zurück an den Anfang">⏮</button>
+    <button id="pbHome" aria-label="Zurück an den Anfang" title="Zurück an den Anfang"></button>
     <button id="pbPlay" class="primary" aria-label="Start oder Stopp">▶</button>
   </div>
   <div class="pbrow pbsmall">
@@ -230,6 +243,7 @@ addEventListener("error", function (e) {
 </section>
 <div id="drawer" class="drawer" aria-hidden="true">
   <div class="dpanel" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="brand"><img class="brandLogo" src="icons/logo.svg" alt=""><b>FourString Lab</b></div>
     <div class="dhead"><h2 id="dTitle">Stücke</h2><button id="drawerClose" aria-label="Menü schließen">✕</button></div>
     <div class="dfind"><input type="search" id="dSearch" placeholder="Titel, Komponist, Stil …" aria-label="Stücke suchen" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button id="dClear" aria-label="Suche leeren" hidden>✕</button></div>
     <div id="dTabs" class="settabs dtabs" role="tablist"><button data-dt="learn" role="tab">Lernen</button><button data-dt="lib" role="tab">Bibliothek</button><button data-dt="mine" role="tab">Meine Stücke</button></div>
@@ -239,16 +253,16 @@ addEventListener("error", function (e) {
     <div id="dMine" hidden>
     <div class="dacts">
       <button id="dNew" class="primary">+ Neues Stück</button>
-      <button id="dOpen">Datei öffnen</button>
+      <button id="dOpen">Öffnen …</button>
     </div>
     <div id="dDup"></div>
     <ul id="dList"></ul>
-    <details class="dfoot"><summary>Import und Sichern</summary>
-      <button id="dBackup">Alle Stücke sichern (Backup-Datei)</button>
-      <button id="dPaste">Text einfügen</button>
-      <p>Fotos als Vorlage (📷), Aufnahmen und frühere Stände (🕘) bleiben nur auf diesem Gerät und sind nicht im Backup enthalten. 🔒 = geschützt: Beim Bearbeiten entsteht automatisch eine Kopie.</p>
-      <p>„Datei öffnen“ lädt eigene Stücke und Backups (.json) sowie Noten als MusicXML (.musicxml, .xml, .mxl), z. B. aus MuseScore oder einer Notenscanner-App. Aus MusicXML kommen auch Tempowechsel, Abschnittsnamen (Probenzeichen) und die erste Liedtextzeile mit. Alles wird automatisch auf diesem Gerät gespeichert.</p>
-    </details>
+    <div class="dsafe">
+      <h3 class="lsec">Sicherung</h3>
+      <p>Deine Stücke speichert die App von selbst, aber nur auf diesem Gerät. Eine Sicherung schützt sie, wenn das Gerät kaputtgeht oder du wechselst.</p>
+      <div class="dacts"><button id="dBackup">Alle Stücke sichern</button><button id="dRestore">Sicherung zurückholen</button></div>
+      <p>Nicht enthalten: Fotos (<span data-icon="camera"></span>), Aufnahmen und frühere Stände (<span data-icon="history"></span>).</p>
+    </div>
     <div id="dTrash"></div>
     </div>
     <div id="dLibT" hidden><div id="libL"></div></div>
@@ -272,9 +286,21 @@ addEventListener("error", function (e) {
 <div id="pick" class="modal" role="dialog" aria-modal="true" aria-labelledby="pickT">
   <div class="box"><h2 id="pickT"></h2><p id="pickP"></p><div id="pickL" class="plist"></div><button id="pickClose">Abbrechen</button></div>
 </div>
-<div id="libDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="libT">
-  <div class="box libbox"><div class="dhead"><h2 id="libT">Bibliothek</h2><button id="libClose" aria-label="Bibliothek schließen">✕</button></div>
-  </div>
+<div id="openDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="openT">
+  <div class="box"><h2 id="openT">Öffnen</h2><div class="alist">
+    <button id="openFile">Datei <small>Noten als MusicXML oder MIDI, gesicherte Stücke, Klänge</small></button>
+    <button id="dPaste">Text einfügen <small>ein Stück, das dir jemand als Text geschickt hat</small></button>
+    <button id="openPaper">Noten von Papier <small>Foto als Vorlage, abzeichnen, scannen</small></button>
+  </div><button>Abbrechen</button></div>
+</div>
+<div id="saveAsDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="saveAsT">
+  <div class="box"><h2 id="saveAsT"></h2><div class="alist">
+    <button id="pdfBtn" data-as="pdf">PDF <small>zum Drucken und Weitergeben</small></button>
+    <button id="xmlBtn" data-as="xml">MusicXML <small>für Notenprogramme wie MuseScore, Sibelius, Finale, Dorico</small></button>
+    <button id="midBtn" data-as="mid">MIDI <small>für Musikprogramme und Keyboards, Wiederholungen ausgespielt</small></button>
+    <button id="fileBtn" data-as="file">Datei <small>zum Sichern oder für ein anderes Gerät mit dieser App</small></button>
+    <button id="textBtn" data-as="text">Text <small>zum Kopieren in eine Nachricht</small></button>
+  </div><button>Abbrechen</button></div>
 </div>
 <div id="help" class="helpov" role="dialog" aria-modal="true" aria-labelledby="hTitle">
   <div class="hpanel">
@@ -333,12 +359,12 @@ addEventListener("error", function (e) {
       </div>
       <div id="trJam" hidden>
         <div id="trJamCh" class="trjamch"></div>
-        <div class="chips"><button id="trJamGo" class="primary">🎙 Mitspielen &amp; prüfen</button><button id="trJamHear">▶ Vormachen</button><button id="trJamNew">Weiter ›</button></div>
+        <div class="chips"><button id="trJamGo" class="primary"><span data-icon="microphone-2"></span> Mitspielen &amp; prüfen</button><button id="trJamHear">▶ Vormachen</button><button id="trJamNew">Weiter ›</button></div>
         <div class="level"><span id="trLvl3"></span></div>
         <div id="trJamRes" class="trres"></div>
       </div>
       <div id="trSight" hidden>
-        <div class="chips"><button id="trSightGo" class="primary">🎙 Spielen &amp; prüfen</button><button id="trSightHear">▶ Anhören</button><button id="trSightNew">Weiter ›</button></div>
+        <div class="chips"><button id="trSightGo" class="primary"><span data-icon="microphone-2"></span> Spielen &amp; prüfen</button><button id="trSightHear">▶ Anhören</button><button id="trSightNew">Weiter ›</button></div>
         <div class="level"><span id="trLvl2"></span></div>
         <div id="trSightRes" class="trres"></div>
       </div>
@@ -349,7 +375,7 @@ addEventListener("error", function (e) {
       </div>
       <div id="trTuo" hidden>
         <div id="trTuoCnt" class="tuocnt" aria-label="Zählhilfe"></div>
-        <div class="chips"><button id="trTuoGo" class="primary">Los (mit Einzähler)</button><button id="trTuoHear">▶ Anhören</button><button id="trTuoLoop" title="4 Durchgänge: 2× mit Ton, dann 2× nur Klick – auf dem Bass mitspielen">🔁 Mitspielen</button><button id="trTuoHelp" title="Zählsilben ein-/ausblenden">🔢 Zählhilfe</button><button id="trTuoNew">Weiter ›</button></div>
+        <div class="chips"><button id="trTuoGo" class="primary">Los (mit Einzähler)</button><button id="trTuoHear">▶ Anhören</button><button id="trTuoLoop" title="4 Durchgänge: 2× mit Ton, dann 2× nur Klick – auf dem Bass mitspielen"><span data-icon="repeat"></span> Mitspielen</button><button id="trTuoHelp" title="Zählsilben ein-/ausblenden"><span data-icon="count"></span> Zählhilfe</button><button id="trTuoNew">Weiter ›</button></div>
         <button id="trTuoTap" class="trtap">tippen</button>
         <div id="trTuoRes" class="trres"></div>
       </div>
@@ -364,13 +390,13 @@ addEventListener("error", function (e) {
   <div class="box">
     <h2 id="phT">Noten von Papier</h2>
     <div class="phlist">
-      <button id="refBtn" class="a-in">📷 Vorlage</button>
+      <button id="refBtn" class="a-in">Vorlage</button>
       <p class="phd">Foto deiner Noten über den Takten einblenden – zum Abschreiben von Hand.</p>
-      <button id="srcBtn" class="a-in" hidden>🖼️ Foto hinter den Noten</button>
+      <button id="srcBtn" class="a-in" hidden><span data-icon="photo"></span> Foto hinter den Noten</button>
       <p class="phd" id="srcHint" hidden>Abgezeichnete Takte zeigen das Foto blass hinter der Notenzeile – zum Vergleichen und Korrigieren.</p>
-      <button id="trcBtn" class="a-in">✏️ Abzeichnen</button>
+      <button id="trcBtn" class="a-in">Abzeichnen</button>
       <p class="phd">Foto → Noten, halb automatisch: die App schlägt Noten vor, du korrigierst.</p>
-      <button id="omrBtn" class="a-in" hidden>📄 Noten scannen (Audiveris)</button>
+      <button id="omrBtn" class="a-in" hidden><span data-icon="file-type-pdf"></span> Noten scannen (Audiveris)</button>
       <p class="phd" id="omrHint" hidden>Foto oder PDF wird mit Audiveris komplett erkannt und als neues Stück geöffnet. Nur im Windows-Programm.</p>
     </div>
     <button id="phClose">Schließen</button>
@@ -392,11 +418,30 @@ addEventListener("error", function (e) {
     <button id="kdOk" class="primary">Fertig</button>
   </div>
 </div>
+<div id="fxDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="fxT">
+  <div class="box">
+    <div class="dhead"><h2 id="fxT">Klang</h2><button id="fxClose" aria-label="Klang schließen">✕</button></div>
+    <div class="fxplay"><button id="fxPlay" class="primary"></button><div class="segs" id="fxRiffs" role="group" aria-label="Beispiel zum Anhören"></div><button id="fxBypass" aria-pressed="false">Ohne Effekte</button></div>
+    <div id="fxOwnRow" hidden><h3>Meine Klänge</h3><div class="chips" id="fxOwn"></div></div>
+    <div><h3>Zum Ausprobieren</h3><div class="chips" id="fxPresets"></div></div>
+    <div id="fxCards"></div>
+    <div class="fxsave"><label>Name <input type="text" id="fxName" maxlength="40" autocomplete="off"></label><small id="fxDirty" hidden>nicht gespeichert</small><button id="fxSave" class="primary">Speichern</button><button id="fxDelete" class="danger" hidden>Löschen</button></div>
+    <p id="fxMsg" aria-live="polite"></p>
+    <h3>Übertragen</h3>
+    <div class="alist">
+      <button id="fxToSong">Ins offene Stück <small>beim Abspielen klingt der Bass damit</small></button>
+      <button id="fxFile">Als Datei <small>für ein eigenes Effektgerät oder ein anderes Gerät mit dieser App</small></button>
+      <button id="fxPedal">Für ein Pedal <small>Zettel mit Reglerstellungen zum Nachstellen</small></button>
+    </div>
+    <div id="fxSongRow" hidden><span id="fxSongInfo"></span><button id="fxFromSong">Entfernen</button></div>
+    <pre id="fxNotes" hidden></pre><button id="fxCopy" hidden>Zettel kopieren</button>
+  </div>
+</div>
 <div id="selPick" class="modal" role="dialog" aria-modal="true" aria-labelledby="spT">
   <div class="box"><h2 id="spT">Auswahl</h2><div id="spL" class="spgrid"></div><button id="spClose">Abbrechen</button></div>
 </div>
 <div id="techDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="techT">
-  <div class="box"><h2 id="techT">Technik</h2><div id="techL" class="techl"></div><div class="secbox dyrow"><b>🔉 Lautstärke ab dieser Note</b><div class="chips" id="dynChips"></div></div><p>Mehrfach wählbar. Für Hammer-on/Pull-off den Knopf ⌒, für Akzent &gt;, für Dead Note x.</p><button id="techOk" class="primary">Fertig</button></div>
+  <div class="box"><h2 id="techT">Technik</h2><div id="techL" class="techl"></div><div class="secbox dyrow"><b><span data-icon="volume"></span> Lautstärke ab dieser Note</b><div class="chips" id="dynChips"></div></div><p>Mehrfach wählbar. Für Hammer-on/Pull-off den Knopf ⌒, für Akzent &gt;, für Dead Note x.</p><button id="techOk" class="primary">Fertig</button></div>
 </div>
 <div id="tripDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="tripT">
   <div class="box"><h2 id="tripT">Triole, Quintole, Sextole ab diesem Schlag</h2><div id="tripL"></div><p>Stehen ab diesem Schlag schon Noten, werden die nächsten 3 zur Triole und der Rest rückt passend nach – also erst ganz normal als Achtel (bzw. Viertel) eintippen, dann ⌜3⌝.</p><p>In der Triole gilt: 1/8 = Triolenachtel, 1/4 = Triolenviertel, 1/2 = Triolenhalbe, 1/4. = ein ganzer Schlag. Längen lassen sich mischen. Nochmal ⌜3⌝ tippen entfernt die Triole.</p><p>Quintole (5) und Sextole (6) füllen genau einen Schlag: 1/16 = ein Tuolen-Sechzehntel, 1/8 = zwei. Gezählt wird „1 ka di mi ti“ bzw. „1 tri ol + tri ol“. Stehen schon Noten im Schlag, rücken sie auf die neuen Plätze.</p><button id="tripX">Abbrechen</button></div>
@@ -406,13 +451,13 @@ addEventListener("error", function (e) {
     <button id="rsPush" class="rsbig"></button>
     <button id="rsExt" class="rsbig"></button>
     <button id="rsPull" class="rsbig"></button>
-    <button id="rsHere" class="rsbig">✏️ Hier eine Note eingeben</button>
+    <button id="rsHere" class="rsbig"><span data-icon="pencil"></span> Hier eine Note eingeben</button>
     <button id="rsCancel">Abbrechen</button>
   </div>
 </div>
 <div id="pdfDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="pdfT">
   <div class="box">
-    <h2 id="pdfT">📄 PDF / Drucken</h2>
+    <h2 id="pdfT"><span data-icon="file-type-pdf"></span> PDF / Drucken</h2>
     <label>Titel <input type="text" id="pdfTitle" maxlength="80"></label>
     <label>Untertitel / Komponist <input type="text" id="pdfSub" maxlength="80" placeholder="optional"></label>
     <label>Bemerkung <input type="text" id="pdfNote" maxlength="120" placeholder="optional, z. B. Übungsziel"></label>
@@ -420,7 +465,7 @@ addEventListener("error", function (e) {
     <label class="ck"><input type="checkbox" id="pdfCnt"> Zählzeiten mitdrucken</label>
     <label class="ck" id="pdfOneL"><input type="checkbox" id="pdfOne"> nur aktive Spur (Einzelstimme)</label>
     <label class="ck"><input type="checkbox" id="pdfCol" checked> Saitenfarben (aus = schwarz-weiß)</label>
-    <p>Im nächsten Fenster als Drucker <b>„Als PDF speichern“</b> wählen – oder einen echten Drucker.</p>
+    <p>Die App speichert eine PDF-Datei. Zum <b>Drucken</b> die Datei öffnen und dort drucken.</p>
     <div class="row"><button id="pdfGo" class="primary">PDF erstellen</button><button id="pdfCancel">Abbrechen</button></div>
   </div>
 </div>
@@ -433,7 +478,7 @@ addEventListener("error", function (e) {
     <div class="chips" id="chQual"></div>
     <div class="chips" id="chUsed"></div>
     <div class="chips sug" id="chSug"></div>
-    <button id="chStrum" class="rsbig accbtn"><b>✨ Begleitung aus den Akkorden …</b><small>Bass, Klavier, Gitarre (Zupfen, Powerchords, Schlagmuster) oder Melodie für diese Spur erzeugen</small></button>
+    <button id="chStrum" class="rsbig accbtn"><b><span data-icon="sparkles"></span> Begleitung aus den Akkorden …</b><small>Bass, Klavier, Gitarre (Zupfen, Powerchords, Schlagmuster) oder Melodie für diese Spur erzeugen</small></button>
     <div id="chGt" class="chgt"><div id="chPrev" class="chprev"></div><div class="row"><button id="chIns" class="a-in">＋ Griff in Tab</button></div></div>
     <p>Englische Schreibweise wie in den meisten Leadsheets: B = deutsches H, B♭ = deutsches B. „/“ dann Grundton = Basston (Slash-Akkord).</p>
     <div class="row"><button id="chSet" class="primary">Setzen</button><button id="chDel">Entfernen</button><button id="chCancel">Abbrechen</button></div>
@@ -441,21 +486,21 @@ addEventListener("error", function (e) {
 </div>
 <div id="takeDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="tkT">
   <div class="box">
-    <h2 id="tkT">🎙 Aufnahme</h2>
+    <h2 id="tkT"><span data-icon="microphone-2"></span> Aufnahme</h2>
     <p id="tkInfo"></p>
-    <div class="row"><button id="tkPlay">▶ Nur Aufnahme anhören</button><button id="tkWav">💾 Als WAV speichern</button></div>
-    <div class="row"><button id="tkDel" class="danger">🗑 Aufnahme löschen</button><button id="tkClose">Schließen</button></div>
+    <div class="row"><button id="tkPlay">▶ Nur Aufnahme anhören</button><button id="tkWav"><span data-icon="device-floppy"></span> Als WAV speichern</button></div>
+    <div class="row"><button id="tkDel" class="danger"><span data-icon="trash"></span> Aufnahme löschen</button><button id="tkClose">Schließen</button></div>
   </div>
 </div>
 <div id="lyDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="lyT">
   <div class="box">
-    <h2 id="lyT">🎤 Liedtext</h2>
+    <h2 id="lyT"><span data-icon="microphone-2"></span> Liedtext</h2>
     <p id="lyWhere"></p>
     <div class="row"><input type="text" id="lySyl" maxlength="24" placeholder="Silbe, z. B. Hal-" aria-label="Silbe für diese Note" autocomplete="off"><button id="lyNext" class="primary">→ nächste Note</button></div>
     <p class="lyhint">Enter = Silbe setzen und weiter. Ein „-“ am Ende verbindet zur nächsten Silbe.</p>
     <div class="secbox"><b>Ganze Zeile auf die Noten verteilen</b>
       <textarea id="lyLine" rows="3" placeholder="Text eintippen oder einsprechen. Bindestrich trennt Silben: Hal-lo wie geht es dir"></textarea>
-      <div class="row"><button id="lyMic">🎙 Einsprechen</button><button id="lyHyph">✂ Silben trennen</button><button id="lyDist" class="a-in">⤵ Ab dieser Note verteilen</button></div>
+      <div class="row"><button id="lyMic"><span data-icon="microphone-2"></span> Einsprechen</button><button id="lyHyph"><span data-icon="scissors"></span> Silben trennen</button><button id="lyDist" class="a-in">⤵ Ab dieser Note verteilen</button></div>
       <p id="lyMicInfo" class="lyhint"></p>
     </div>
     <div class="row"><button id="lyClr" class="danger">Silben ab hier im Takt löschen</button><button id="lyClose">Fertig</button></div>
@@ -463,7 +508,7 @@ addEventListener("error", function (e) {
 </div>
 <div id="smDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="smT">
   <div class="box">
-    <h2 id="smT">✨ Begleitung</h2>
+    <h2 id="smT"><span data-icon="sparkles"></span> Begleitung</h2>
     <p id="smP"></p>
     <div class="row"><label>von Takt <input type="number" id="smA" class="narrow" min="1"></label><label>bis <input type="number" id="smB" class="narrow" min="1"></label></div>
     <div id="smList" class="smlist"></div>
@@ -486,28 +531,28 @@ addEventListener("error", function (e) {
 <div id="barDlg" class="modal" role="dialog" aria-modal="true" aria-labelledby="barDlgT">
   <div class="box">
     <h2 id="barDlgT">Wiederholung</h2>
-    <div class="secbox"><b>📍 Abschnitt ab diesem Takt</b>
+    <div class="secbox"><b><span data-icon="flag"></span> Abschnitt ab diesem Takt</b>
       <div class="chips" id="secChips"></div>
       <div class="row"><input type="text" id="secIn" maxlength="16" placeholder="eigener Name, z. B. Solo 2" aria-label="Abschnittsname"><button id="secDel">entfernen</button></div>
-      <button id="secLoop" class="rsbig"><b>🔁 Schleife auf diesen Abschnitt</b><small>übt den Abschnitt bis zur nächsten Marke</small></button>
+      <button id="secLoop" class="rsbig"><b><span data-icon="repeat"></span> Schleife auf diesen Abschnitt</b><small>übt den Abschnitt bis zur nächsten Marke</small></button>
     </div>
-    <div class="secbox" id="formBox"><b>🧩 Ablauf des Stücks</b>
+    <div class="secbox" id="formBox"><b><span data-icon="puzzle"></span> Ablauf des Stücks</b>
       <p class="lyhint">Abschnitte antippen = hinten anfügen. So spielt die App das Stück (z. B. Intro → Strophe → Refrain → Strophe → Refrain). Leer = von vorn bis hinten.</p>
       <div class="chips" id="formAdd"></div>
       <div class="chips formseq" id="formSeq"></div>
-      <div class="row"><button id="formClr">Ablauf leeren</button><button id="formOut" title="Ablauf als echte Takte hintereinander schreiben">📄 Ausschreiben</button></div>
+      <div class="row"><button id="formClr">Ablauf leeren</button><button id="formOut" title="Ablauf als echte Takte hintereinander schreiben"><span data-icon="file-type-pdf"></span> Ausschreiben</button></div>
     </div>
-    <div class="secbox"><b>📝 Text vor diesem Takt</b>
+    <div class="secbox"><b><span data-icon="note"></span> Text vor diesem Takt</b>
       <textarea id="txIn" rows="3" maxlength="2000" placeholder="z. B. Hinweise, Ablauf, Liedtext-Strophe … Zeile mit # am Anfang = Überschrift"></textarea>
-      <label class="txe">📝 Text am Ende des Stücks<textarea id="txEnd" rows="2" maxlength="2000" placeholder="optional"></textarea></label>
+      <label class="txe"><span data-icon="note"></span> Text am Ende des Stücks<textarea id="txEnd" rows="2" maxlength="2000" placeholder="optional"></textarea></label>
     </div>
-    <div class="secbox"><b>⏱ Taktart, Tonart &amp; Tempo ab diesem Takt</b>
+    <div class="secbox"><b><span data-icon="clock"></span> Taktart, Tonart &amp; Tempo ab diesem Takt</b>
       <div class="chips" id="tsChips"></div>
       <div class="chips kchips" id="tkChips"></div>
       <div class="row"><label>Tempo ab hier <input type="number" id="tbIn" class="narrow" min="30" max="260" placeholder="–"> bpm</label><button id="tbDel">wie vorher</button></div>
       <p>Gilt ab diesem Takt bis zur nächsten Änderung. „wie vorher“ übernimmt Taktart, Tonart bzw. Tempo von davor.</p>
     </div>
-    <div class="secbox"><b>🔀 Sprünge: D.C. · D.S. · Coda · Fine</b>
+    <div class="secbox"><b><span data-icon="arrows-exchange"></span> Sprünge: D.C. · D.S. · Coda · Fine</b>
       <p class="lyhint">Am Anfang dieses Takts:</p><div class="chips" id="jmA"><button data-jm="sgn"><svg viewBox="-8 -9 16 18" width="14" height="16" style="vertical-align:-3px;stroke:currentColor;fill:currentColor"><path fill="none" stroke-width="1.7" stroke-linecap="round" d="M3.4 -4.2 C1 -7.6 -4.6 -6 -3.4 -2.4 C-2.4 0.4 3.6 -0.6 3.6 3 C4.4 6.8 -1.2 7.6 -3.6 4.4"/><path stroke-width="1.1" d="M-5 6.5 L5 -6.5"/><circle cx="-5" cy="1" r="1.2" stroke="none"/><circle cx="5" cy="-1" r="1.2" stroke="none"/></svg> Segno (Ziel für D.S.)</button><button data-jm="coda">⊕ Coda beginnt hier</button></div>
       <p class="lyhint">Am Ende dieses Takts:</p><div class="chips" id="jmE"><button data-jm="toc">⊕ To Coda</button><button data-jm="fine">Fine</button><button data-jj="dc">D.C.</button><button data-jj="dc_f">D.C. al Fine</button><button data-jj="dc_c">D.C. al Coda</button><button data-jj="ds">D.S.</button><button data-jj="ds_f">D.S. al Fine</button><button data-jj="ds_c">D.S. al Coda</button></div>
       <p class="lyhint">D.C. = zurück zum Anfang, D.S. = zurück zum Segno. Danach keine Wiederholungen mehr, bei Klammern nur die letzte. „al Fine“ endet bei Fine, „al Coda“ springt bei „To Coda“ zur Coda.</p>
