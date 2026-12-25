@@ -27,8 +27,8 @@ addEventListener("error", function (e) {
   if (document.body) zeigen(); else addEventListener("DOMContentLoaded", zeigen);
 }, true);
 </script>
-  <script type="module" crossorigin src="./assets/app.js?v=154"></script>
-  <link rel="stylesheet" crossorigin href="./assets/app.css?v=154">
+  <script type="module" crossorigin src="./assets/app.js?v=155"></script>
+  <link rel="stylesheet" crossorigin href="./assets/app.css?v=155">
 </head>
 <body>
 <!-- Startbild: blendet sich per CSS von selbst aus -->
@@ -431,9 +431,20 @@ addEventListener("error", function (e) {
     <div class="alist">
       <button id="fxToSong">Ins offene Stück <small>beim Abspielen klingt der Bass damit</small></button>
       <button id="fxFile">Als Datei <small>für ein eigenes Effektgerät oder ein anderes Gerät mit dieser App</small></button>
-      <button id="fxPedal">Für ein Pedal <small>Zettel mit Reglerstellungen zum Nachstellen</small></button>
+      <button id="fxPedal">Für ein Pedal <small>Zettel mit Reglerstellungen für dein Gerät</small></button>
     </div>
     <div id="fxSongRow" hidden><span id="fxSongInfo"></span><button id="fxFromSong">Entfernen</button></div>
+    <div id="fxGear" hidden>
+      <h3>Meine Geräte</h3>
+      <div class="chips" id="fxDevices" role="group" aria-label="Effektgerät"></div>
+      <div class="fxsave"><button id="fxGearNew">Eigenes Gerät anlegen</button><button id="fxGearEdit" hidden>Gerät ändern</button><label>Verstärker <input type="text" id="fxAmp" maxlength="40" autocomplete="off" placeholder="Name, z. B. vom Typenschild"></label></div>
+      <div id="fxGearForm" class="fxcard" hidden>
+        <label class="fxname">Name <input type="text" id="fxGearName" maxlength="40" autocomplete="off" placeholder="Mein Gerät"></label>
+        <fieldset><legend>Skala der Regler</legend><div id="fxGearScale"></div></fieldset>
+        <fieldset><legend>Diese Effekte hat es</legend><div id="fxGearEffects"></div></fieldset>
+        <div class="fxsave"><button id="fxGearSave" class="primary">Gerät speichern</button><button id="fxGearCancel">Abbrechen</button><button id="fxGearDelete" class="danger" hidden>Löschen</button></div>
+      </div>
+    </div>
     <pre id="fxNotes" hidden></pre><button id="fxCopy" hidden>Zettel kopieren</button>
   </div>
 </div>
@@ -573,6 +584,7 @@ addEventListener("error", function (e) {
     <div id="tunCents" class="cents"></div>
     <div id="tunStr" class="strs"></div>
     <p id="tunInfo"></p>
+    <label id="tunInput" class="micin" hidden>Eingang <select data-noseg="1"></select></label>
     <button id="tunClose" class="primary">Schließen</button>
   </div>
 </div>
@@ -589,6 +601,7 @@ addEventListener("error", function (e) {
       <p class="lyhint" id="recKeysHint"></p>
     </div>
     <label>Verzögerung ausgleichen <input type="range" id="recLat" min="0" max="250" step="10"> <span id="recLatV"></span></label>
+    <label id="recInput" class="micin" hidden>Eingang <select data-noseg="1"></select></label>
     <p id="recInfo"></p>
     <div class="row">
       <button id="recGo" class="primary">● Aufnahme starten</button>
