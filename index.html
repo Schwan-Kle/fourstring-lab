@@ -27,8 +27,8 @@ addEventListener("error", function (e) {
   if (document.body) zeigen(); else addEventListener("DOMContentLoaded", zeigen);
 }, true);
 </script>
-  <script type="module" crossorigin src="./assets/app.js?v=156"></script>
-  <link rel="stylesheet" crossorigin href="./assets/app.css?v=156">
+  <script type="module" crossorigin src="./assets/app.js?v=157"></script>
+  <link rel="stylesheet" crossorigin href="./assets/app.css?v=157">
 </head>
 <body>
 <!-- Startbild: blendet sich per CSS von selbst aus -->
@@ -443,6 +443,7 @@ addEventListener("error", function (e) {
         <label class="fxname">Name <input type="text" id="fxGearName" maxlength="40" autocomplete="off" placeholder="Mein Gerät"></label>
         <fieldset><legend>Skala der Regler</legend><div id="fxGearScale"></div></fieldset>
         <fieldset><legend>Diese Effekte hat es</legend><div id="fxGearEffects"></div></fieldset>
+        <details id="fxGearLabels"><summary>Aufschriften am Gerät (freiwillig)</summary><p id="fxGearHint"></p><div id="fxGearNames"></div></details>
         <div class="fxsave"><button id="fxGearSave" class="primary">Gerät speichern</button><button id="fxGearCancel">Abbrechen</button><button id="fxGearDelete" class="danger" hidden>Löschen</button></div>
       </div>
     </div>

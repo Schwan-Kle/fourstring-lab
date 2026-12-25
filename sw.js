@@ -1,4 +1,4 @@
-const CACHE = "basstab-v156";
+const CACHE = "basstab-v157";
 // Programm und Aussehen werden mit Versionsanhang geladen (siehe vite.config.js), z. B. assets/app.js?v=147 und assets/app.css?v=147
 const VERSION = CACHE.replace("basstab-v", "");
 const APP = "./assets/app.js?v=" + VERSION;
@@ -6,6 +6,7 @@ const CSS = "./assets/app.css?v=" + VERSION;
 const DATEIEN = [
   "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-192.png", "./icon-maskable-512.png",
   "./favicon-16.png", "./favicon-32.png", "./apple-touch-icon.png", "./icons/logo-32.svg", "./icons/logo.svg",
+  "./octaver.js", // Oktav-Effekt im Bereich „Klang“
   // Für die PDF, damit sie auch ohne Internet geht. „reload“: nicht die alte Fassung aus dem Zwischenspeicher des Browsers nehmen
   new Request("./assets/sheet-to-pdf.js", {cache: "reload"}),
   "./fonts/lab-sans-regular.ttf", "./fonts/lab-sans-bold.ttf", "./fonts/lab-sans-italic.ttf", "./fonts/lab-sans-bold-italic.ttf",
