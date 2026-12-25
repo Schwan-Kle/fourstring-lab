@@ -27,8 +27,8 @@ addEventListener("error", function (e) {
   if (document.body) zeigen(); else addEventListener("DOMContentLoaded", zeigen);
 }, true);
 </script>
-  <script type="module" crossorigin src="./assets/app.js?v=155"></script>
-  <link rel="stylesheet" crossorigin href="./assets/app.css?v=155">
+  <script type="module" crossorigin src="./assets/app.js?v=156"></script>
+  <link rel="stylesheet" crossorigin href="./assets/app.css?v=156">
 </head>
 <body>
 <!-- Startbild: blendet sich per CSS von selbst aus -->
@@ -438,7 +438,8 @@ addEventListener("error", function (e) {
       <h3>Meine Geräte</h3>
       <div class="chips" id="fxDevices" role="group" aria-label="Effektgerät"></div>
       <div class="fxsave"><button id="fxGearNew">Eigenes Gerät anlegen</button><button id="fxGearEdit" hidden>Gerät ändern</button><label>Verstärker <input type="text" id="fxAmp" maxlength="40" autocomplete="off" placeholder="Name, z. B. vom Typenschild"></label></div>
-      <div id="fxGearForm" class="fxcard" hidden>
+      <div id="fxGearForm" class="fxcard" role="group" aria-labelledby="fxGearTitle" hidden>
+        <h3 id="fxGearTitle"></h3>
         <label class="fxname">Name <input type="text" id="fxGearName" maxlength="40" autocomplete="off" placeholder="Mein Gerät"></label>
         <fieldset><legend>Skala der Regler</legend><div id="fxGearScale"></div></fieldset>
         <fieldset><legend>Diese Effekte hat es</legend><div id="fxGearEffects"></div></fieldset>
