@@ -27,8 +27,8 @@ addEventListener("error", function (e) {
   if (document.body) zeigen(); else addEventListener("DOMContentLoaded", zeigen);
 }, true);
 </script>
-  <script type="module" crossorigin src="./assets/app.js?v=157"></script>
-  <link rel="stylesheet" crossorigin href="./assets/app.css?v=157">
+  <script type="module" crossorigin src="./assets/app.js?v=158"></script>
+  <link rel="stylesheet" crossorigin href="./assets/app.css?v=158">
 </head>
 <body>
 <!-- Startbild: blendet sich per CSS von selbst aus -->
@@ -137,6 +137,12 @@ addEventListener("error", function (e) {
         <label>Ohne Tonart schreiben als <select id="accMode"><option value="b">♭</option><option value="#">♯</option></select></label>
       </div>
       <button id="allFeaturesBtn" type="button" aria-pressed="false">Alle Funktionen zeigen <small>auch die selten gebrauchten Werkzeuge beim Bearbeiten</small></button>
+      <div class="legal">
+        <p>© 2026 Schwan-Kle. Alle Rechte vorbehalten.</p>
+        <p>Schriften und einzelne Programmteile stammen von anderen und haben eigene Lizenzen. Für die Stücke der Bibliothek stehen Quelle und Lizenz dort unter „Quellen und Lizenzen“.</p>
+        <button id="licBtn" type="button" aria-expanded="false" aria-controls="licText">Lizenzen fremder Programmteile</button>
+        <pre id="licText" tabindex="0" hidden></pre>
+      </div>
     
   </div>
 </div>

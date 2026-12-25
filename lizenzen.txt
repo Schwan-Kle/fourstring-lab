@@ -1,4 +1,6 @@
-Fremde Programmteile in FourString Lab. Schriften: siehe fonts/OFL-*.txt
+FourString Lab: © 2026 Schwan-Kle. Alle Rechte vorbehalten.
+
+Die folgenden fremden Programmteile haben eigene Lizenzen. Schriften: Carlito und Gelasio, SIL Open Font License 1.1, siehe fonts/OFL-*.txt
 
 ===== @babel/runtime 7.29.20 (MIT) =====
 

@@ -1,4 +1,4 @@
-const CACHE = "basstab-v157";
+const CACHE = "basstab-v158";
 // Programm und Aussehen werden mit Versionsanhang geladen (siehe vite.config.js), z. B. assets/app.js?v=147 und assets/app.css?v=147
 const VERSION = CACHE.replace("basstab-v", "");
 const APP = "./assets/app.js?v=" + VERSION;
